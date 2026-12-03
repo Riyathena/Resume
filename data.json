@@ -1,0 +1,92 @@
+{
+  "name": "Priyanka Kumari",
+  "location": "Bengaluru, Karnataka",
+  "phone": "",
+  "email": "",
+  "linkedin": "",
+  "photo": "",
+  "summary": "IT service management and product professional with over 6 years of experience in product feature development, quality assurance, and product management. Translates client requirements into actionable insights for development teams, aligning product features with user needs. Proactive in researching, planning, and recommending feature enhancements that improve user experience and product functionality.",
+  "skills": [
+    "Product Management",
+    "Product Strategy",
+    "Product Planning",
+    "Product Roadmapping",
+    "Product Life Cycle",
+    "Feature Prioritization",
+    "User Stories",
+    "Market Research",
+    "Quality Assurance",
+    "Bug Tracking and Reporting",
+    "SDLC",
+    "Agile",
+    "Scrum",
+    "Stakeholder Communication",
+    "Cross-Functional Collaboration"
+  ],
+  "tools": ["Jira", "Asana", "Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"],
+  "experience": [
+    {
+      "t": "Career Break",
+      "s": "",
+      "l": "",
+      "d": "Jul 2025 – Present",
+      "b": []
+    },
+    {
+      "t": "Associate Product Manager",
+      "s": "Scanning Revolution LLC",
+      "l": "Bengaluru, Karnataka",
+      "d": "2022 – 2025",
+      "b": [
+        "Conducted market research and user analysis to guide feature development based on user needs and market demand.",
+        "Planned and prioritized features with cross-functional teams, building product roadmaps aligned with business goals and on-time delivery.",
+        "Led coordination across design, development, and QA teams to deliver product enhancements on schedule and within scope and quality standards.",
+        "Recommended feature modifications based on user feedback and performance data, improving user experience and increasing satisfaction and engagement.",
+        "Served as liaison between clients and development teams, translating requirements into clear, targeted product enhancements.",
+        "Worked with product owners, UX/UI designers, and developers to refine requirements and keep them aligned with the product vision and goals.",
+        "Monitored product performance and gathered feedback to drive iterative improvements using Agile methods, adapting quickly to changing user needs and market conditions."
+      ]
+    },
+    {
+      "t": "Quality Assurance Analyst",
+      "s": "Scanning Revolution LLC",
+      "l": "Bengaluru, Karnataka",
+      "d": "2019 – 2022",
+      "b": [
+        "Led cross-functional teams through complex projects and product launches, delivering on time and within budget.",
+        "Implemented strategic plans, roadmaps, and project timelines aligned with business goals and market needs.",
+        "Conducted market research and user testing to identify customer needs and inform product development and feature prioritization.",
+        "Applied Agile and Scrum methodologies to improve team productivity, streamline processes, and strengthen project outcomes.",
+        "Managed stakeholder relationships and project resources, balancing competing priorities while keeping stakeholders satisfied."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "t": "MBA, Information Technology and Systems Management",
+      "s": "NMIMS (NGASCE)",
+      "l": "",
+      "d": "2022 – 2024",
+      "b": []
+    },
+    {
+      "t": "Bachelor of Computer Applications (BCA)",
+      "s": "Inspiria Knowledge Campus (WBUT)",
+      "l": "",
+      "d": "2016 – 2019",
+      "b": []
+    }
+  ],
+  "certs": [
+    {
+      "t": "Google Project Management Certificate",
+      "s": "Coursera",
+      "u": "https://coursera.org/share/f507565ca6aaa77e995fb0a1ee2b71ac"
+    },
+    {
+      "t": "Google AI Essentials",
+      "s": "Coursera",
+      "u": "https://coursera.org/share/a93f3dad75af37c8ed83bcd807f49a7f"
+    }
+  ]
+}
