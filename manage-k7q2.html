@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>creovibe admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #faf7f2; --surface: #ffffff; --ink: #1d1b19; --muted: #6b655e;
+  --line: #e8e2d9; --accent: #d9582b; --accent-ink: #ffffff; --soft: #f3ece2;
+  --danger: #b42318; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 22px rgba(0,0,0,.06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15130f; --surface: #201d17; --ink: #f4efe8; --muted: #a39b91;
+    --line: #3a342b; --accent: #f08a5d; --accent-ink: #1a1410; --soft: #2a261e;
+    --danger: #ff8a80; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15130f; --surface: #201d17; --ink: #f4efe8; --muted: #a39b91;
+  --line: #3a342b; --accent: #f08a5d; --accent-ink: #1a1410; --soft: #2a261e;
+  --danger: #ff8a80; --shadow: none; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100%; background: var(--bg); color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.45;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 22px 16px 56px; }
+.brand { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+.brand span { color: var(--accent); }
+.tag { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.tag a { color: var(--accent); }
+.btn { appearance: none; border: 0; border-radius: 999px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:disabled { opacity: .5; cursor: default; }
+.btn-ghost { background: var(--soft); color: var(--ink); }
+input, select, textarea {
+  font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 11px 14px; width: 100%;
+}
+textarea { min-height: 72px; resize: vertical; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+label small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.status { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--muted); }
+.err { min-height: 1.2em; margin: 0; font-size: 14px; color: var(--danger); }
+.muted { margin: 0; color: var(--muted); font-size: 14px; }
+.panel {
+  margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow);
+}
+.panel h2 { margin: 0; font-size: 20px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.row-list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.row {
+  display: flex; align-items: center; gap: 12px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+}
+.icon {
+  width: 44px; height: 44px; flex: 0 0 auto; border-radius: 12px; background: var(--soft); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.icon img, .preview { object-fit: cover; }
+.icon img { width: 100%; height: 100%; }
+.info { flex: 1; min-width: 0; }
+.info strong { display: block; overflow-wrap: anywhere; }
+.info span { font-size: 13px; color: var(--muted); }
+.acts { display: flex; gap: 6px; flex: 0 0 auto; }
+.small-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.small-btn.armed { background: var(--danger); border-color: var(--danger); color: #fff; }
+.linkish {
+  align-self: flex-start; background: none; border: 0; padding: 0; margin-top: 18px;
+  color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer;
+}
+.empty {
+  margin-top: 18px; padding: 36px 20px; text-align: center; color: var(--muted);
+  border: 1px dashed var(--line); border-radius: 20px;
+}
+dialog {
+  width: min(480px, calc(100% - 32px)); padding: 0; border: 0; border-radius: 20px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.25);
+}
+dialog::backdrop { background: rgba(10,8,6,.5); }
+.dlg { display: flex; flex-direction: column; gap: 14px; padding: 22px; margin: 0; }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; }
+.dlg-head h2 { margin: 0; font-size: 20px; }
+.x {
+  width: 34px; height: 34px; border: 0; border-radius: 999px; background: var(--soft);
+  color: var(--ink); font-size: 18px; cursor: pointer;
+}
+.preview { width: 100%; max-height: 180px; border-radius: 12px; background: var(--soft); }
+#fRemoveImg { align-self: flex-start; }
+.dlg-foot { display: flex; justify-content: flex-end; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="brand">creo<span>vibe</span> admin</h1>
+    <p class="tag"><a href="./">View storefront</a></p>
+  </header>
+
+  <form class="panel" id="authForm" hidden>
+    <h2>Connect GitHub</h2>
+    <p class="muted">Only people with write access to this repository can publish. Paste a fine-grained token with Contents read and write access to this repository only. It is saved in this browser and never shown on the site.</p>
+    <label><span>Repository</span><input id="repo" placeholder="yourname/creovibe" autocomplete="off"></label>
+    <label><span>Branch</span><input id="branch" placeholder="main" autocomplete="off"></label>
+    <label><span>Access token</span><input id="tok" type="password" autocomplete="off"></label>
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="btn btn-primary" type="submit">Connect</button>
+  </form>
+
+  <div id="manager" hidden>
+    <div class="bar">
+      <p class="status" id="status" role="status"></p>
+      <div class="btns">
+        <button class="btn btn-ghost" id="addBtn" type="button">+ Add product</button>
+        <button class="btn btn-ghost" id="discardBtn" type="button">Discard changes</button>
+        <button class="btn btn-primary" id="publishBtn" type="button" disabled>Publish to website</button>
+      </div>
+    </div>
+    <div class="row-list" id="list"></div>
+    <button class="linkish" id="signOutBtn" type="button">Sign out on this device</button>
+  </div>
+</div>
+
+<dialog id="itemDlg" aria-labelledby="dlgTitle">
+  <form class="dlg" id="itemForm" novalidate>
+    <div class="dlg-head">
+      <h2 id="dlgTitle">Add a product</h2>
+      <button class="x" id="closeDlg" type="button" aria-label="Close">×</button>
+    </div>
+    <label><span>Product name</span>
+      <input id="fName" maxlength="120" placeholder="e.g. Bamboo drawer organizer">
+    </label>
+    <label><span>Category</span>
+      <select id="fCat"></select>
+    </label>
+    <label><span>Amazon link</span>
+      <input id="fLink" placeholder="https://www.amazon.com/..." inputmode="url">
+      <small>Paste the full link. Short amzn.to links work too.</small>
+    </label>
+    <label><span>Price <small>(optional)</small></span>
+      <input id="fPrice" maxlength="40" placeholder="$24.99">
+    </label>
+    <label><span>Why you love it <small>(optional)</small></span>
+      <textarea id="fNote" maxlength="200"></textarea>
+    </label>
+    <label><span>Product image <small>(optional)</small></span>
+      <input id="fImg" type="file" accept="image/*">
+      <small>Use your own photo. JPG or PNG works best.</small>
+    </label>
+    <img class="preview" id="fPreview" alt="" hidden>
+    <button class="small-btn" id="fRemoveImg" type="button">Remove image</button>
+    <p class="err" id="fErr" role="alert"></p>
+    <div class="dlg-foot">
+      <button class="btn btn-ghost" id="cancelDlg" type="button">Cancel</button>
+      <button class="btn btn-primary" type="submit">Save find</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const FILE = "products.json";
+
+const CATEGORIES = [
+  { id: "fashion", name: "Fashion", icon: "👗" },
+  { id: "kitchen", name: "Kitchen Essentials", icon: "🍳" },
+  { id: "living", name: "Living Room", icon: "🛋️" },
+  { id: "bedroom", name: "Bedroom", icon: "🛏️" },
+  { id: "bathroom", name: "Bathroom", icon: "🛁" },
+  { id: "garden", name: "Garden & Outdoor", icon: "🌿" },
+  { id: "office", name: "Home Office", icon: "💻" },
+  { id: "tech", name: "Tech & Gadgets", icon: "🎧" },
+  { id: "beauty", name: "Beauty & Self-Care", icon: "💄" },
+  { id: "fitness", name: "Fitness & Wellness", icon: "🧘" },
+  { id: "kids", name: "Kids & Baby", icon: "🧸" },
+  { id: "pets", name: "Pets", icon: "🐾" },
+  { id: "tools", name: "Tools & DIY", icon: "🔧" },
+  { id: "lighting", name: "Lighting", icon: "💡" },
+  { id: "storage", name: "Storage & Organization", icon: "📦" },
+  { id: "travel", name: "Travel", icon: "🧳" }
+];
+const catById = {};
+CATEGORIES.forEach(c => { catById[c.id] = c; });
+const FALLBACK = { icon: "🛍️", name: "Other" };
+
+let settings = loadSettings();
+let draft = [];
+let remoteSha = null;
+let loaded = false;
+let dirty = false;
+let armedId = null;
+let editingId = null;
+let pendingImages = {};
+let formImageData = null;
+let formImageRemoved = false;
+
+function guessRepo() {
+  if (!location.hostname.endsWith(".github.io")) return "";
+  const owner = location.hostname.split(".")[0];
+  const first = location.pathname.split("/").filter(Boolean)[0];
+  return owner + "/" + (first || owner + ".github.io");
+}
+function loadSettings() {
+  const base = { token: "", repo: guessRepo(), branch: "main" };
+  try { return Object.assign(base, JSON.parse(localStorage.getItem("creovibe-admin") || "{}")); }
+  catch (e) { return base; }
+}
+function saveSettings() {
+  try { localStorage.setItem("creovibe-admin", JSON.stringify(settings)); } catch (e) {}
+}
+
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const newId = () => "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const byNewest = (a, b) => (b.createdAt || 0) - (a.createdAt || 0);
+function isSafeLink(s) {
+  try { const u = new URL(s); return u.protocol === "https:" && !!u.hostname; }
+  catch (e) { return false; }
+}
+function setStatus(msg) { $("status").textContent = msg; }
+function showErr(msg) { $("fErr").textContent = msg; }
+function authErr(msg) { $("authErr").textContent = msg; }
+
+function imgSrc(p) { return (p.image && pendingImages[p.image]) || p.image || ""; }
+
+function thumbFor(p, c, cls) {
+  const box = el("div", cls, c.icon);
+  box.setAttribute("aria-hidden", "true");
+  const src = imgSrc(p);
+  if (src) {
+    const img = el("img");
+    img.alt = "";
+    img.src = src;
+    box.textContent = "";
+    box.append(img);
+  }
+  return box;
+}
+
+function setPreview(src) {
+  const img = $("fPreview");
+  if (src) { img.src = src; img.hidden = false; }
+  else { img.removeAttribute("src"); img.hidden = true; }
+}
+
+// Resize and compress in the browser so the repository stays small.
+function shrinkImage(file, maxSide = 900) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Couldn’t read that image. Try a JPG or PNG."));
+    };
+    img.src = url;
+  });
+}
+
+/* ---------- GitHub ---------- */
+
+const fileUrl = () => `https://api.github.com/repos/${settings.repo}/contents/${FILE}`;
+const authHeaders = () => ({ Authorization: "Bearer " + settings.token, Accept: "application/vnd.github+json" });
+
+function failMessage(status) {
+  if (status === 401) return "GitHub didn’t accept that token. Check that you copied all of it.";
+  if (status === 403) return "This token can’t change that repository. Give it Contents read and write access.";
+  if (status === 404) return "Repository not found. Check the owner/name spelling.";
+  if (status === 409) return "The file changed on GitHub since you loaded it. Click Discard changes to reload, then try again.";
+  return "GitHub returned an error (" + status + "). Try again.";
+}
+function errorText(err) {
+  return err instanceof TypeError ? "Couldn’t reach GitHub. Check your connection." : err.message;
+}
+
+async function loadDraft() {
+  setStatus("Loading from GitHub…");
+  const res = await fetch(fileUrl() + "?ref=" + encodeURIComponent(settings.branch), { headers: authHeaders() });
+  if (res.status === 404) {
+    const repo = await fetch("https://api.github.com/repos/" + settings.repo, { headers: authHeaders() });
+    if (!repo.ok) throw new Error(failMessage(repo.status));
+    draft = [];
+    remoteSha = null;
+  } else if (!res.ok) {
+    throw new Error(failMessage(res.status));
+  } else {
+    const file = await res.json();
+    const bytes = Uint8Array.from(atob(file.content.replace(/\s/g, "")), c => c.charCodeAt(0));
+    const data = JSON.parse(new TextDecoder().decode(bytes));
+    draft = Array.isArray(data.products) ? data.products : [];
+    remoteSha = file.sha;
+  }
+  loaded = true;
+  pendingImages = {};
+  dirty = false;
+  armedId = null;
+  renderList();
+  setStatus(draft.length ? "No unpublished changes." : "No finds yet. Add your first one, then publish.");
+}
+
+async function uploadImage(path, dataUrl) {
+  const res = await fetch(`https://api.github.com/repos/${settings.repo}/contents/${path}`, {
+    method: "PUT",
+    headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
+    body: JSON.stringify({ message: "Add product image", content: dataUrl.split(",")[1], branch: settings.branch })
+  });
+  if (!res.ok) throw new Error(failMessage(res.status));
+}
+
+async function publish() {
+  $("publishBtn").disabled = true;
+  setStatus("Publishing…");
+  try {
+    for (const path of Object.keys(pendingImages)) {
+      await uploadImage(path, pendingImages[path]);
+      delete pendingImages[path];
+    }
+    const bytes = new TextEncoder().encode(JSON.stringify({ products: draft }, null, 2) + "\n");
+    let bin = "";
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    const body = { message: "Update finds", content: btoa(bin), branch: settings.branch };
+    if (remoteSha) body.sha = remoteSha;
+    const res = await fetch(fileUrl(), {
+      method: "PUT",
+      headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(failMessage(res.status));
+    remoteSha = (await res.json()).content.sha;
+    dirty = false;
+    renderList();
+    setStatus("Published. Your storefront updates within a minute or two.");
+  } catch (err) {
+    renderList();
+    setStatus(errorText(err));
+  }
+}
+
+/* ---------- Editing the draft ---------- */
+
+function flagDirty() {
+  dirty = true;
+  renderList();
+  setStatus("You have unpublished changes.");
+}
+
+function renderList() {
+  $("publishBtn").disabled = !dirty;
+  const list = $("list");
+  list.textContent = "";
+  if (!draft.length) {
+    list.append(el("div", "empty", "No finds yet. Tap + Add product to start."));
+    return;
+  }
+  draft.slice().sort(byNewest).forEach(p => {
+    const c = catById[p.category] || FALLBACK;
+    const row = el("div", "row");
+    const info = el("div", "info");
+    info.append(el("strong", "", p.name), el("span", "", c.name + (p.price ? " · " + p.price : "")));
+    const acts = el("div", "acts");
+    const edit = el("button", "small-btn", "Edit");
+    edit.type = "button";
+    edit.addEventListener("click", () => openForm(p));
+    const armed = armedId === p.id;
+    const rm = el("button", "small-btn" + (armed ? " armed" : ""), armed ? "Tap to confirm" : "Remove");
+    rm.type = "button";
+    rm.addEventListener("click", () => onRemove(p.id));
+    acts.append(edit, rm);
+    row.append(thumbFor(p, c, "icon"), info, acts);
+    list.append(row);
+  });
+}
+
+function onRemove(id) {
+  if (armedId !== id) {
+    armedId = id;
+    renderList();
+    setTimeout(() => { if (armedId === id) { armedId = null; renderList(); } }, 3500);
+    return;
+  }
+  armedId = null;
+  draft = draft.filter(p => p.id !== id);
+  flagDirty();
+}
+
+function openForm(p) {
+  editingId = p ? p.id : null;
+  $("dlgTitle").textContent = p ? "Edit find" : "Add a product";
+  $("fName").value = p ? p.name : "";
+  $("fCat").value = p ? p.category : CATEGORIES[0].id;
+  $("fLink").value = p ? p.link : "";
+  $("fPrice").value = p ? (p.price || "") : "";
+  $("fNote").value = p ? (p.note || "") : "";
+  formImageData = null;
+  formImageRemoved = false;
+  $("fImg").value = "";
+  setPreview(p && p.image ? imgSrc(p) : null);
+  showErr("");
+  $("itemDlg").showModal();
+  $("fName").focus();
+}
+
+$("itemForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("fName").value.trim();
+  let link = $("fLink").value.trim();
+  if (link && !/^[a-z]+:\/\//i.test(link)) link = "https://" + link;
+  if (!name) return showErr("Add a name for this find.");
+  if (!isSafeLink(link)) return showErr("Paste a valid link to the product.");
+  const data = {
+    name: name.slice(0, 120),
+    category: $("fCat").value,
+    link,
+    price: $("fPrice").value.trim().slice(0, 40),
+    note: $("fNote").value.trim().slice(0, 200)
+  };
+  const id = editingId || newId();
+  if (formImageData) {
+    const path = "images/" + id + "-" + Date.now().toString(36) + ".jpg";
+    pendingImages[path] = formImageData;
+    data.image = path;
+  } else if (formImageRemoved) {
+    data.image = "";
+  }
+  if (editingId) {
+    draft = draft.map(p => p.id === editingId ? Object.assign({}, p, data) : p);
+  } else {
+    draft = draft.concat([Object.assign({ id, createdAt: Date.now() }, data)]);
+  }
+  $("itemDlg").close();
+  flagDirty();
+});
+
+$("fImg").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    formImageData = await shrinkImage(file);
+    formImageRemoved = false;
+    setPreview(formImageData);
+    showErr("");
+  } catch (err) {
+    e.target.value = "";
+    showErr(err.message);
+  }
+});
+$("fRemoveImg").addEventListener("click", () => {
+  formImageData = null;
+  formImageRemoved = true;
+  $("fImg").value = "";
+  setPreview(null);
+});
+
+$("addBtn").addEventListener("click", () => openForm(null));
+$("closeDlg").addEventListener("click", () => $("itemDlg").close());
+$("cancelDlg").addEventListener("click", () => $("itemDlg").close());
+$("publishBtn").addEventListener("click", publish);
+$("discardBtn").addEventListener("click", () => {
+  loadDraft().catch(err => setStatus(errorText(err)));
+});
+$("signOutBtn").addEventListener("click", () => {
+  settings.token = "";
+  saveSettings();
+  loaded = false;
+  draft = [];
+  dirty = false;
+  remoteSha = null;
+  pendingImages = {};
+  showManager();
+});
+
+/* ---------- Connect and show ---------- */
+
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const repo = $("repo").value.trim();
+  const token = $("tok").value.trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return authErr("Enter the repository as owner/name, for example yourname/creovibe.");
+  if (!token) return authErr("Paste your GitHub token.");
+  settings = { token, repo, branch: $("branch").value.trim() || "main" };
+  loaded = false;
+  authErr("");
+  try {
+    await loadDraft();
+    saveSettings();
+    $("tok").value = "";
+    showManager();
+  } catch (err) {
+    settings.token = "";
+    authErr(errorText(err));
+  }
+});
+
+function showManager() {
+  const ready = !!(settings.token && settings.repo);
+  $("authForm").hidden = ready;
+  $("manager").hidden = !ready;
+  if (ready && !loaded) loadDraft().catch(err => setStatus(errorText(err)));
+}
+
+window.addEventListener("beforeunload", e => {
+  if (dirty) { e.preventDefault(); e.returnValue = ""; }
+});
+
+$("repo").value = settings.repo;
+$("branch").value = settings.branch;
+CATEGORIES.forEach(c => {
+  const o = el("option", "", c.icon + " " + c.name);
+  o.value = c.id;
+  $("fCat").append(o);
+});
+showManager();
+</script>
+</body>
+</html>
